@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Académico CETPRO (Modo Prueba)</title>
+  <style>
+    :root {
+      --primary: rgba(114, 28, 36, 0.45);
+      --primary-hover: rgba(114, 28, 36, 0.78);
+      --dark-wine: rgba(43, 9, 12, 0.42);
+      --accent: #d4af37;
+      --card-bg: rgba(20, 8, 10, 0.14);
+      --text: #ffffff;
+      --border: rgba(255, 255, 255, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 25px 15px;
+      background-color: #1c0709;
+      background-image: url("pibble-se-volvio-viral-y-si-existe-en-la-vida-real-esta-es-la-raza-del-famoso-perrito.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      image-rendering: -webkit-optimize-contrast;
+      filter: contrast(1.05) saturate(1.08);
+      transition: background-image 0.4s ease-in-out;
+      position: relative;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    body.bg-bienvenida {
+      background-image: url("pibble-se-volvio-viral-y-si-existe-en-la-vida-real-esta-es-la-raza-del-famoso-perrito.jpg");
+    }
+
+    body.bg-registro {
+      background-image: url("d12350f6bab0ffc1432574b68ec9e5ca.jpg");
+    }
+
+    body.bg-verificar {
+      background-image: url("unicornio-fantasia-estilo-arte-digital_23-2151794581.avif");
+    }
+
+    body.bg-asistencia {
+      background-image: url("d17858f62e75fe154d6926d993639874.jpg");
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 4, 5, 0.12);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 820px;
+      border-radius: 12px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-top: 6px solid rgba(114, 28, 36, 0.85);
+    }
+
+    .header {
+      background: linear-gradient(135deg, rgba(114, 28, 36, 0.58), rgba(74, 14, 19, 0.58));
+      color: white;
+      padding: 28px 30px;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #fff3c4;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--dark-wine);
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-home {
+      background: rgba(114, 28, 36, 0.42);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    .btn-home:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .page {
+      display: none;
+      padding: 30px;
+      background: transparent;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-box {
+      text-align: center;
+      background: transparent;
+    }
+
+    .welcome-box h2 {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box .lead {
+      color: #f8f9fa;
+      max-width: 620px;
+      margin: 0 auto 25px auto;
+      line-height: 1.5;
+    }
+
+    .menu-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-bottom: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .menu-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .menu-card .icon {
+      font-size: 2.1rem;
+      margin-bottom: 6px;
+    }
+
+    .menu-card h3 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .menu-card p {
+      font-size: 0.9rem;
+      color: #f1f1f1;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.65);
+      padding-bottom: 8px;
+      margin: 20px 0 15px 0;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    select option {
+      background-color: #3a0d12;
+      color: #ffffff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+    }
+
+    input[readonly] {
+      background-color: rgba(0, 0, 0, 0.28);
+      color: #fff3c4;
+      cursor: not-allowed;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 13px;
+      background-color: rgba(114, 28, 36, 0.42);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-action:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-action:disabled {
+      background-color: rgba(149, 165, 166, 0.35);
+      cursor: not-allowed;
+    }
+
+    .alert {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .exito {
+      background-color: rgba(21, 87, 36, 0.62);
+      color: #e6ffed;
+      border: 1px solid rgba(195, 230, 203, 0.75);
+    }
+
+    .error {
+      background-color: rgba(114, 28, 36, 0.68);
+      color: #ffe6e8;
+      border: 1px solid rgba(245, 198, 203, 0.75);
+    }
+
+    .ficha-card {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px;
+      display: none;
+    }
+
+    .ficha-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .badge-activo {
+      background-color: rgba(40, 167, 69, 0.72);
+      color: white;
+      border: 1px solid #a3f7b5;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .ficha-datos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.93rem;
+    }
+
+    .ficha-datos p span:first-child {
+      font-weight: 700;
+      color: #fff3c4;
+    }
+
+    .tabla-asistencia {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.92rem;
+      background: transparent;
+    }
+
+    .tabla-asistencia th,
+    .tabla-asistencia td,
+    .tabla-asistencia tr {
+      background: transparent !important;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 10px;
+      text-align: left;
+      color: #ffffff;
+    }
+
+    .tabla-asistencia th {
+      color: #fff3c4;
+      font-weight: 700;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .menu-cards, .grid-2, .grid-3, .ficha-datos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bienvenida">
+  <div class="container">
+    <div class="header">
+      <h1 id="tituloPagina">¡Bienvenido al Sistema Académico CETPRO!</h1>
+      <p>Especialidad: Computación e Informática | Turno: 3:00 PM - 7:00 PM (Modo Prueba)</p>
+    </div>
+
+    <div class="top-bar">
+      <button type="button" class="btn-home" onclick="irA('pageBienvenida', '¡Bienvenido al Sistema Académico CETPRO!', 'bg-bienvenida')">
+        🏠 Página de Bienvenida
+      </button>
+      <span id="indicadorSeccion" style="color: #fff3c4; font-size: 0.88rem; font-weight: 600;">
+        Sección actual: Bienvenida
+      </span>
+    </div>
+
+    <!-- PÁGINA DE BIENVENIDA (FONDO 1) -->
+    <section id="pageBienvenida" class="page active">
+      <div class="welcome-box">
+        <h2>Portal Estudiantil</h2>
+        <p class="lead">
+          Elige una de las 3 opciones para ingresar a tu sección correspondiente.
+        </p>
+
+        <div class="menu-cards">
+          <div class="menu-card">
+            <div>
+              <div class="icon">📝</div>
+              <h3>Registrarme</h3>
+              <p>Crea tu usuario y llena tu ficha de matrícula.</p>
+            </div>
+            <button type="button" class="btn-action" onclick="irA('pageRegistro', 'Registro de Alumnos - CETPRO', 'bg-registro')">
+              Registrarme
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <div class="icon">🪪</div>
+              <h3>Ver mi Registro</h3>
+              <p>Consulta con tu DNI si ya estás registrado y mira tus datos.</p>
+            </div>
+            <button type="button" class="btn-action" onclick="irA('pageVerificar', 'Ver mi Registro - CETPRO', 'bg-verificar')">
+              Ver mi Registro
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <div class="icon">✅</div>
+              <h3>Registrar Asistencia</h3>
+              <p>Marca tu asistencia diaria con fecha y hora actual.</p>
+            </div>
+            <button type="button" class="btn-action" onclick="irA('pageAsistencia', 'Registrar Asistencia - CETPRO', 'bg-asistencia')">
+              Registrar Asistencia
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 1: REGISTRARME (FONDO 2) -->
+    <section id="pageRegistro" class="page">
+      <form id="formRegistro">
+        <div class="section-title">🔐 1. Datos de Usuario (Prueba)</div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="usuario">Nombre de Usuario *</label>
+            <input type="text" id="usuario" placeholder="Ej: juan.perez" required>
+          </div>
+          <div class="form-group">
+            <label for="correo">Correo Electrónico *</label>
+            <input type="email" id="correo" placeholder="alumno@ejemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Clave / Código de Prueba *</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <div class="section-title">👤 2. Datos Personales del Alumno</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="nombres">Nombres Completos *</label>
+            <input type="text" id="nombres" placeholder="Ej: María Fernanda" required>
+          </div>
+          <div class="form-group">
+            <label for="apellidos">Apellidos Completos *</label>
+            <input type="text" id="apellidos" placeholder="Ej: Quispe Mamani" required>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="dni">DNI / Carné de Extranjería *</label>
+            <input type="text" id="dni" maxlength="12" pattern="[0-9]{8,12}" placeholder="8 dígitos" required>
+          </div>
+          <div class="form-group">
+            <label for="fechaNacimiento">Fecha de Nacimiento *</label>
+            <input type="date" id="fechaNacimiento" required>
+          </div>
+          <div class="form-group">
+            <label for="sexo">Sexo *</label>
+            <select id="sexo" required>
+              <option value="">Seleccione...</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Masculino">Masculino</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="celular">Teléfono / WhatsApp *</label>
+            <input type="tel" id="celular" maxlength="9" placeholder="987654321" required>
+          </div>
+          <div class="form-group">
+            <label for="direccion">Dirección Actual *</label>
+            <input type="text" id="direccion" placeholder="Av. / Jr. / Calle y Distrito" required>
+          </div>
+        </div>
+
+        <div class="section-title">🎓 3. Información Académica</div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="programa">Especialidad</label>
+            <input type="text" id="programa" value="Computación e Informática" readonly>
+          </div>
+          <div class="form-group">
+            <label for="turno">Turno de Estudio</label>
+            <input type="text" id="turno" value="3:00 PM - 7:00 PM" readonly>
+          </div>
+          <div class="form-group">
+            <label for="fechaRegistro">Fecha de Registro</label>
+            <input type="text" id="fechaRegistro" readonly>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-action" id="btnGuardar">Registrar Alumno</button>
+        <div id="mensajeRegistro" class="alert"></div>
+      </form>
+    </section>
+
+    <!-- PÁGINA 2: VER MI REGISTRO (FONDO 3) -->
+    <section id="pageVerificar" class="page">
+      <div class="section-title">🪪 Consultar Constancia de Matrícula</div>
+      <p style="font-size: 0.92rem; color: #f8f9fa; margin-bottom: 15px;">
+        Ingresa tu número de <strong>DNI</strong> para verificar que estás registrado en el sistema.
+      </p>
+
+      <form id="formVerificar">
+        <div class="form-group">
+          <label for="dniBuscar">Número de DNI del Alumno *</label>
+          <input type="text" id="dniBuscar" maxlength="12" placeholder="Ingresa tu DNI de 8 dígitos" required>
+        </div>
+        <button type="submit" class="btn-action" id="btnBuscar">Buscar mi Registro</button>
+      </form>
+
+      <div id="mensajeVerificar" class="alert"></div>
+
+      <div id="fichaResultado" class="ficha-card">
+        <div class="ficha-header">
+          <div>
+            <h3 style="color: #fff3c4;">Constancia de Alumno Registrado</h3>
+            <small id="fichaUid" style="color: #e9ecef;"></small>
+          </div>
+          <span class="badge-activo">✔ REGISTRADO</span>
+        </div>
+        <div class="ficha-datos">
+          <p><span>Alumno:</span> <span id="resNombre"></span></p>
+          <p><span>DNI:</span> <span id="resDni"></span></p>
+          <p><span>Usuario:</span> <span id="resUsuario"></span></p>
+          <p><span>Correo:</span> <span id="resCorreo"></span></p>
+          <p><span>Especialidad:</span> <span id="resPrograma"></span></p>
+          <p><span>Turno:</span> <span id="resTurno"></span></p>
+          <p><span>Celular:</span> <span id="resCelular"></span></p>
+          <p><span>Fecha Matrícula:</span> <span id="resFecha"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3: REGISTRAR ASISTENCIA (FONDO 4) -->
+    <section id="pageAsistencia" class="page">
+      <div class="section-title">✅ Control de Asistencia Diaria</div>
+      <p style="font-size: 0.92rem; color: #f8f9fa; margin-bottom: 15px;">
+        Ingresa tu <strong>DNI</strong> para marcar tu asistencia de hoy en el turno de <strong>3:00 PM - 7:00 PM</strong>.
+      </p>
+
+      <form id="formAsistencia">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="dniAsistencia">Tu Número de DNI *</label>
+            <input type="text" id="dniAsistencia" maxlength="12" placeholder="Ej: 74859612" required>
+          </div>
+          <div class="form-group">
+            <label for="fechaHoraAsistencia">Fecha y Hora Actual</label>
+            <input type="text" id="fechaHoraAsistencia" readonly>
+          </div>
+        </div>
+        <button type="submit" class="btn-action" id="btnMarcarAsistencia">Marcar mi Asistencia Ahora</button>
+      </form>
+
+      <div id="mensajeAsistencia" class="alert"></div>
+
+      <div id="contenedorHistorial" style="display: none; margin-top: 25px;">
+        <div class="section-title">📋 Mis Últimas Asistencias</div>
+        <table class="tabla-asistencia">
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              <th>Especialidad</th>
+              <th>Fecha y Hora de Ingreso</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTablaAsistencia"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const nombresSeccion = {
+      pageBienvenida: "Bienvenida",
+      pageRegistro: "Registrarme",
+      pageVerificar: "Ver mi Registro",
+      pageAsistencia: "Registrar Asistencia"
+    };
+
+    function irA(idPagina, titulo, claseFondo) {
+      document.querySelectorAll(".page").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(idPagina).classList.add("active");
+      document.getElementById("tituloPagina").textContent = titulo;
+      document.getElementById("indicadorSeccion").textContent = "Sección actual: " + (nombresSeccion[idPagina] || "");
+
+      document.body.classList.remove("bg-bienvenida", "bg-registro", "bg-verificar", "bg-asistencia");
+      if (claseFondo) {
+        document.body.classList.add(claseFondo);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-analytics.js";
+    import {
+      getFirestore, doc, setDoc, addDoc, collection,
+      query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDXBj9Iw3eHEDF7ib3uwqt0_oDcHxOtnUM",
+      authDomain: "cetpro-firebase-hidycita.firebaseapp.com",
+      projectId: "cetpro-firebase-hidycita",
+      storageBucket: "cetpro-firebase-hidycita.firebasestorage.app",
+      messagingSenderId: "781966646360",
+      appId: "1:781966646360:web:5d6471accc709a910bbe2d",
+      measurementId: "G-VELYPYF2N3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    function actualizarRelojes() {
+      const ahora = new Date();
+      const formato = ahora.toLocaleDateString('es-PE', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      document.getElementById("fechaRegistro").value = formato;
+      document.getElementById("fechaHoraAsistencia").value = formato;
+    }
+    actualizarRelojes();
+    setInterval(actualizarRelojes, 1000);
+
+    function mostrarAlerta(el, texto, tipo) {
+      el.textContent = texto;
+      el.className = `alert ${tipo}`;
+      el.style.display = "block";
+    }
+
+    // 1. REGISTRO EN MODO PRUEBA (SIN AUTENTICACIÓN)
+    const formRegistro = document.getElementById("formRegistro");
+    const btnGuardar = document.getElementById("btnGuardar");
+    const mensajeRegistro = document.getElementById("mensajeRegistro");
+
+    formRegistro.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnGuardar.disabled = true;
+      btnGuardar.textContent = "Registrando alumno...";
+      mensajeRegistro.style.display = "none";
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const clavePrueba = document.getElementById("password").value;
+      const nombres = document.getElementById("nombres").value.trim();
+      const apellidos = document.getElementById("apellidos").value.trim();
+      const dni = document.getElementById("dni").value.trim();
+      const fechaNacimiento = document.getElementById("fechaNacimiento").value;
+      const sexo = document.getElementById("sexo").value;
+      const celular = document.getElementById("celular").value.trim();
+      const direccion = document.getElementById("direccion").value.trim();
+      const programa = document.getElementById("programa").value;
+      const turno = document.getElementById("turno").value;
+      const fechaLegible = document.getElementById("fechaRegistro").value;
+
+      try {
+        const qDni = query(collection(db, "alumnos_cetpro"), where("dni", "==", dni));
+        const snapDni = await getDocs(qDni);
+        if (!snapDni.empty) {
+          mostrarAlerta(mensajeRegistro, `⚠️ El DNI ${dni} ya se encuentra registrado.`, "error");
+          return;
+        }
+
+        const nuevoRef = doc(collection(db, "alumnos_cetpro"));
+        await setDoc(nuevoRef, {
+          uid: nuevoRef.id,
+          usuario,
+          correo,
+          clavePrueba,
+          nombres,
+          apellidos,
+          dni,
+          fechaNacimiento,
+          sexo,
+          celular,
+          direccion,
+          programaEstudios: programa,
+          turno,
+          fechaRegistroTexto: fechaLegible,
+          fechaRegistroServidor: serverTimestamp(),
+          estado: "Activo (Prueba)"
+        });
+
+        mostrarAlerta(mensajeRegistro, `✅ ¡Registro de prueba guardado! Bienvenido(a), ${nombres}.`, "exito");
+        formRegistro.reset();
+        document.getElementById("programa").value = "Computación e Informática";
+        document.getElementById("turno").value = "3:00 PM - 7:00 PM";
+      } catch (error) {
+        console.error(error);
+        const msg = error.code === "permission-denied"
+          ? "❌ Permiso denegado en Firestore. Revisa las reglas de Firestore."
+          : `❌ Error al guardar en Firestore: ${error.message || "Revisa tu conexión."}`;
+        mostrarAlerta(mensajeRegistro, msg, "error");
+      } finally {
+        btnGuardar.disabled = false;
+        btnGuardar.textContent = "Registrar Alumno";
+      }
+    });
+
+    // 2. VERIFICAR REGISTRO
+    const formVerificar = document.getElementById("formVerificar");
+    const mensajeVerificar = document.getElementById("mensajeVerificar");
+    const fichaResultado = document.getElementById("fichaResultado");
+    const btnBuscar = document.getElementById("btnBuscar");
+
+    formVerificar.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dniBuscado = document.getElementById("dniBuscar").value.trim();
+      btnBuscar.disabled = true;
+      btnBuscar.textContent = "Buscando...";
+      mensajeVerificar.style.display = "none";
+      fichaResultado.style.display = "none";
+
+      try {
+        const q = query(collection(db, "alumnos_cetpro"), where("dni", "==", dniBuscado));
+        const querySnapshot = await getDocs(q);
+
+        if (querySnapshot.empty) {
+          mostrarAlerta(mensajeVerificar, `❌ No se encontró ningún alumno registrado con el DNI ${dniBuscado}.`, "error");
+        } else {
+          const alumno = querySnapshot.docs[0].data();
+          const codigo = (alumno.uid || querySnapshot.docs[0].id).slice(0, 10).toUpperCase();
+          document.getElementById("fichaUid").textContent = `Código de Registro: ${codigo}`;
+          document.getElementById("resNombre").textContent = `${alumno.nombres} ${alumno.apellidos}`;
+          document.getElementById("resDni").textContent = alumno.dni;
+          document.getElementById("resUsuario").textContent = alumno.usuario;
+          document.getElementById("resCorreo").textContent = alumno.correo;
+          document.getElementById("resPrograma").textContent = alumno.programaEstudios;
+          document.getElementById("resTurno").textContent = alumno.turno;
+          document.getElementById("resCelular").textContent = alumno.celular;
+          document.getElementById("resFecha").textContent = alumno.fechaRegistroTexto;
+          fichaResultado.style.display = "block";
+        }
+      } catch (error) {
+        console.error(error);
+        mostrarAlerta(mensajeVerificar, "❌ Error al consultar la base de datos.", "error");
+      } finally {
+        btnBuscar.disabled = false;
+        btnBuscar.textContent = "Buscar mi Registro";
+      }
+    });
+
+    // 3. ASISTENCIA
+    const formAsistencia = document.getElementById("formAsistencia");
+    const mensajeAsistencia = document.getElementById("mensajeAsistencia");
+    const btnMarcar = document.getElementById("btnMarcarAsistencia");
+
+    formAsistencia.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dni = document.getElementById("dniAsistencia").value.trim();
+      const fechaHoraActual = document.getElementById("fechaHoraAsistencia").value;
+
+      btnMarcar.disabled = true;
+      btnMarcar.textContent = "Verificando alumno...";
+      mensajeAsistencia.style.display = "none";
+
+      try {
+        const qAlumno = query(collection(db, "alumnos_cetpro"), where("dni", "==", dni));
+        const snapAlumno = await getDocs(qAlumno);
+
+        if (snapAlumno.empty) {
+          mostrarAlerta(mensajeAsistencia, `❌ El DNI ${dni} no está matriculado. Ve a "Registrarme" primero.`, "error");
+          return;
+        }
+
+        const alumnoDoc = snapAlumno.docs[0];
+        const alumno = alumnoDoc.data();
+        const fechaSoloDia = new Date().toLocaleDateString('es-PE');
+
+        const qAsisHoy = query(
+          collection(db, "asistencias_cetpro"),
+          where("dni", "==", dni),
+          where("fechaDia", "==", fechaSoloDia)
+        );
+        const snapAsisHoy = await getDocs(qAsisHoy);
+
+        if (!snapAsisHoy.empty) {
+          mostrarAlerta(mensajeAsistencia, `⚠️ ${alumno.nombres}, tu asistencia de hoy (${fechaSoloDia}) ya fue registrada.`, "error");
+        } else {
+          await addDoc(collection(db, "asistencias_cetpro"), {
+            uidAlumno: alumno.uid || alumnoDoc.id,
+            dni: alumno.dni,
+            nombreCompleto: `${alumno.nombres} ${alumno.apellidos}`,
+            programaEstudios: alumno.programaEstudios,
+            turno: alumno.turno,
+            fechaDia: fechaSoloDia,
+            fechaHoraTexto: fechaHoraActual,
+            timestamp: serverTimestamp(),
+            estado: "Presente"
+          });
+
+          mostrarAlerta(mensajeAsistencia, `✅ ¡Asistencia registrada! ${alumno.nombres} ${alumno.apellidos} — ${fechaHoraActual}`, "exito");
+        }
+
+        await cargarHistorial(dni);
+      } catch (error) {
+        console.error(error);
+        mostrarAlerta(mensajeAsistencia, "❌ Error al registrar asistencia.", "error");
+      } finally {
+        btnMarcar.disabled = false;
+        btnMarcar.textContent = "Marcar mi Asistencia Ahora";
+      }
+    });
+
+    async function cargarHistorial(dni) {
+      const qHistorial = query(collection(db, "asistencias_cetpro"), where("dni", "==", dni));
+      const snap = await getDocs(qHistorial);
+
+      const cuerpoTabla = document.getElementById("cuerpoTablaAsistencia");
+      cuerpoTabla.innerHTML = "";
+
+      snap.forEach((docItem) => {
+        const data = docItem.data();
+        cuerpoTabla.innerHTML += `
+          <tr>
+            <td>${data.nombreCompleto}</td>
+            <td>${data.programaEstudios}</td>
+            <td>${data.fechaHoraTexto}</td>
+            <td style="color: #b7ffca; font-weight: bold;">✔ ${data.estado}</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("contenedorHistorial").style.display = "block";
+    }
+  </script>
+</body>
+</html>
